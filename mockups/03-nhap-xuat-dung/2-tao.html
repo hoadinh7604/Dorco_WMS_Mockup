@@ -240,8 +240,8 @@ function drawP(){const d=D[cur],av=avail(),as=Object.keys(ws).map(Number).sort((
  $('pabody').querySelectorAll('.rm').forEach(e=>e.onclick=()=>{delete ws[e.dataset.i];drawP();});
  $('pabody').querySelectorAll('.qin').forEach(e=>{e.onchange=()=>{const i=e.dataset.i,mx=d.a[i][1],v=num(e.value);if(!(v>0)||v>mx){e.classList.add('bad');e.value=fmt(ws[i]);setTimeout(()=>e.classList.remove('bad'),900);}else{ws[i]=v;e.value=fmt(v);}sm();};e.onkeydown=k=>{if(k.key==='Enter')e.blur();};});
  const n=Object.keys(pk).length;$('pcnt').textContent='('+n+')';$('padd').classList.toggle('dis',!n);$('pall').classList.toggle('on',av.length>0&&av.every(([x,i])=>pk[i]));$('pacnt').textContent=as.length;sm();}
-function sm(){const d=D[cur],t=tot();$('psum').innerHTML='Tem đã gán: <b>'+Object.keys(ws).length+'</b> · Tổng SL yêu cầu: <b>'+fmt(t)+'</b> '+d.u+(Object.keys(ws).length?' <span class="hint">→ SL yêu cầu của dòng sẽ cập nhật bằng tổng này</span>':'');}
-function pick(r){cur=r;ws={...D[r].s};pk={};$('pq').value='';$('pv').value='';$('pt').textContent=D[r].t+' · Kho xuất 2000_1003';drawP();op.classList.add('on');}
+let PH={};function sm(){const d=D[cur],t=tot();$('psum').innerHTML='Tổng SL yêu cầu Tem: <b>'+fmt(t)+'</b> / SL yêu cầu của mặt hàng: <b>'+fmt(t)+'</b> '+d.u;}
+function pick(r){cur=r;ws={...D[r].s};pk={};$('pq').value='';$('pv').value='';PH={n:D[r].t.replace(/^Dòng \d+ · /,'').replace(' · ',' - '),k:(trs().find(x=>+x.dataset.r===r)||{children:[]}).children[8].textContent.trim()};$('pt').textContent=PH.n+' · Kho xuất: '+PH.k;drawP();op.classList.add('on');}
 $('padd').onclick=()=>{const d=D[cur];Object.keys(pk).map(Number).sort((a,b)=>a-b).forEach(i=>{ws[i]=d.a[i][1];});pk={};drawP();};
 $('pall').onclick=e=>{e.stopPropagation();const av=avail(),all=av.length&&av.every(([x,i])=>pk[i]);av.forEach(([x,i])=>{if(all)delete pk[i];else pk[i]=1;});drawP();};
 ['pq','pv'].forEach(id=>$(id).oninput=drawP);
