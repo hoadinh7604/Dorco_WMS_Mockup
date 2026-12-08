@@ -219,6 +219,8 @@ window.I18N_PAGES = {
   "Danh sách yêu cầu xuất vào sản xuất": ["Issue to production request list", "생산 출고 요청 목록"],
   "Chi tiết yêu cầu xuất vào sản xuất": ["Issue to production request details", "생산 출고 요청 상세"],
   "Tạo thủ công yêu cầu xuất vào sản xuất": ["Manually create an issue to production request", "생산 출고 요청 수동 생성"],
+  "Hình 4: Giao diện WMS · Mẫu in Yêu cầu xuất vào sản xuất (mở khi bấm In ở Hình 1 hoặc Hình 2; QR chứa số yêu cầu để PDA quét mở thẳng yêu cầu)": ["Figure 4: WMS screen · Issue to production request print form (opens from Print on Figure 1 or Figure 2; the QR holds the request number so the PDA opens the request directly)", "그림 4: WMS 화면 · 생산 출고 요청 인쇄 양식 (그림 1 또는 그림 2에서 인쇄 클릭 시 열림; QR에 요청 번호가 있어 PDA로 스캔하면 바로 요청이 열림)"],
+  "Mẫu in Yêu cầu xuất vào sản xuất": ["Issue to production request print form", "생산 출고 요청 인쇄 양식"],
   "Danh sách phiếu xuất kho vào sản xuất": ["Issue to production slip list", "생산 출고 전표 목록"],
   "Danh sách yêu cầu nhập trả từ sản xuất": ["Return from production request list", "생산 반납 요청 목록"],
   "Chi tiết yêu cầu nhập trả từ sản xuất": ["Return from production request details", "생산 반납 요청 상세"],

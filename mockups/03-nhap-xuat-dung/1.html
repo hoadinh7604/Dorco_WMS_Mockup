@@ -206,7 +206,7 @@ td.act .keb{cursor:pointer;padding:6px 8px;border-radius:5px}td.act .keb:hover,t
 #acf .bx{background:#fff;border-radius:10px;width:420px;padding:20px 22px 16px;box-shadow:0 20px 40px rgba(16,24,40,.25)}#acf b{font-size:16px}#acf p{margin:10px 0 18px;color:#364152;line-height:20px}
 #acf .ft{display:flex;justify-content:flex-end;gap:9px}#acf .btn{cursor:pointer}#acf .btn.red{background:#f04438;border-color:#f04438;color:#fff}
 #atoast{position:absolute;z-index:70;right:40px;top:80px;background:#0d121c;color:#fff;border-radius:6px;padding:8px 14px;font-size:13px;display:none}#atoast.on{display:block}
-</style>
+#prov{position:fixed;inset:0;z-index:95;display:none}#prov.on{display:block}#prov iframe{width:100%;height:100%;border:0;background:transparent;display:block}</style>
 <div id="amenu"><div data-a="view"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#364152" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Xem</div><div data-a="edit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#364152" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Sửa</div><div data-a="del" class="del"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d92d20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Xóa</div><div data-a="print"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#364152" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>In</div></div>
 <div id="acf"><div class="bx"><b>Xóa yêu cầu?</b><p id="acft"></p><div class="ft"><span class="btn" id="acn">Hủy</span><span class="btn red" id="acy">Đồng ý</span></div></div></div>
 <div id="atoast"></div>
@@ -227,11 +227,11 @@ document.querySelectorAll('#t tbody td.act .keb').forEach(k=>k.onclick=e=>{e.sto
 M.onclick=e=>{const it=e.target.closest('[data-a]');if(!it||!row)return;const a=it.dataset.a,n=no(row);close();
  if(a==='view')location.href='2.html';
  else if(a==='edit')location.href='2.html#edit';
- else if(a==='print')toast('Đang in yêu cầu '+n);
+ else if(a==='print'){const c=row.children,t=i=>(c[i]?c[i].textContent.trim():'');openPrint({no:n,ngay:t(3),st:t(4),kho:t(5),sl:t(6),dong:t(8),doc:t(10)});}
  else if(a==='del'){document.getElementById('acft').textContent='Yêu cầu '+n+' sẽ bị xóa khỏi danh sách. Thao tác này không hoàn tác được.';CF.classList.add('on');}};
 document.getElementById('acn').onclick=()=>CF.classList.remove('on');
 document.getElementById('acy').onclick=()=>{const n=no(row);row.remove();CF.classList.remove('on');toast('Đã xóa yêu cầu '+n);};
-document.addEventListener('click',close);window.addEventListener('resize',close);
+window.openPrint=function(q,data){let o=document.getElementById('prov');if(!o){o=document.createElement('div');o.id='prov';o.innerHTML='<iframe title="Xem trước bản in" allowtransparency="true"></iframe>';document.body.appendChild(o);window.addEventListener('message',e=>{if(e.data&&e.data.wms==='print-close'){o.classList.remove('on');o.querySelector('iframe').src='about:blank';}});}o.querySelector('iframe').src='in-yeu-cau.html?pop=1&t='+Date.now()+'&'+new URLSearchParams(q).toString()+(data?'#data='+encodeURIComponent(JSON.stringify(data)):'');o.classList.add('on');};document.addEventListener('click',close);window.addEventListener('resize',close);
 })();
 </script>
 </body></html>
