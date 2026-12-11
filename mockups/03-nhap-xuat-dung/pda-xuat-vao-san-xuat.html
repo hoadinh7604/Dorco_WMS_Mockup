@@ -398,6 +398,85 @@
   .cf-no{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
   .cf-yes{border:none;background:#dc2626;color:#fff}
   .i3 .kx{font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;margin-right:8px}
+  /* Màn 4: chạm thẻ để xem tem gợi ý FIFO */
+  .it2 .i1{justify-content:flex-start;gap:6px}
+  .it2 .i1 b{flex:none}
+  .it2 .qc{flex:1;min-width:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .it2 .i3{align-items:center;margin-top:3px}
+  .xchev{flex:none;color:#6b7280;margin-right:-4px}
+  .it2.open{border-color:#a3c95f;border-left-color:#9ca3af}
+  .it2.open .xchev{color:#3f6212}
+  .fifo{margin:6px 0 -3px}
+  .fh,.fr{display:grid;grid-template-columns:16px minmax(0,1fr) 58px 44px;gap:6px;align-items:center}
+  .fh{padding:4px 0 2px;font-size:10.5px;font-weight:700;color:#4b5563;text-transform:uppercase;letter-spacing:.02em}
+  .fh .r{text-align:right}
+  .fr{min-height:30px;border-top:1px solid #f0f1f3;font-size:13.5px}
+  .fn{width:16px;height:16px;border-radius:8px;background:#eef8cc;color:#3f6212;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .ft{font-size:13px;color:#3f6212;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fq{text-align:right;font-weight:600;color:var(--ink)}
+  .fl{text-align:right;font-size:14.5px;color:var(--ink)}
+  /* 5d: hỏi khi quét tem ngoài gợi ý */
+  .cfm h3.warn{display:flex;align-items:center;gap:8px}
+  .cfm h3.warn i{flex:none;width:22px;height:22px;border-radius:11px;background:#f59e0b;color:#fff;font-style:normal;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .cfm-sg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;margin:-4px 0 14px;padding:7px 10px;background:#f4fbe6;border:1px solid #d9efa8;border-radius:4px;font-size:12.5px;color:var(--muted)}
+  .cfm-sg span{grid-column:1/-1}
+  .cfm-sg b{font-size:14px;color:#3f6212}
+  .cfm-sg b.r{color:var(--ink)}
+  .cf-go{border:none;background:#c5ef6a;color:#1a2e05}
+  .cfm-row{display:flex;justify-content:space-between;gap:8px;margin:0 0 10px;padding:0 10px;font-size:15px}
+  .cfm-sg{grid-template-columns:auto minmax(0,1fr) auto !important;align-items:baseline}
+  .cfm-sg span{grid-column:auto !important}
+  /* Màn 5–5d: rút gọn chữ (2026-12-11) */
+  .scan2 .scan-field{grid-template-columns:minmax(0,1fr) !important}
+  .tr{grid-template-columns:minmax(0,1fr) 66px 44px 32px !important;padding:5px 2px 5px 10px !important}
+  .tb-h{grid-template-columns:minmax(0,1fr) 66px 44px 32px !important;padding:2px 2px 3px 10px !important}
+  .sh-item.one{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+  .sh-item.one b{color:var(--ink)}
+  .cfm h3+.cfm-row{margin-top:4px}
+  /* Màn 6–7a: màu tiến độ quét, lưu phiếu */
+  .it2.s2{background:#f0fae8;border-color:#bfe3a3;border-left-color:#16a34a}
+  .it2.s1{background:#fff8e6;border-color:#f1d28c;border-left-color:#d97706}
+  .it2.s2 .i3 b{color:#15803d}
+  .it2.s1 .i3 b{color:#b45309}
+  .fifo .fr{margin:0 -6px;padding:0 6px;background:#fff;border-radius:3px}
+  .fifo .fr+.fr{margin-top:3px}
+  .fr.ok{background:#dcf3cc;border-top-color:transparent}
+  .fr.ok .fn{background:#16a34a;color:#fff;font-size:11px}
+  .cfm h3.q{margin:4px 0 16px;line-height:1.35}
+  .cfm .c{text-align:center}
+  .okic{width:46px;height:46px;border-radius:23px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;margin:2px auto 10px}
+  .cfm p.c b{font-size:17px;margin-top:4px}
+  /* 5b: pop-up đỏ báo lỗi quét */
+  .cfm.err{padding:0 0 14px;overflow:hidden}
+  .er-h{display:flex;align-items:center;gap:8px;padding:11px 16px;background:#dc2626;color:#fff;font-size:17px;font-weight:700}
+  .er-h b{flex:none;width:22px;height:22px;border-radius:11px;background:#fff;color:#dc2626;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .cfm.err p{margin:0;padding:12px 16px 14px;color:#b91c1c;font-weight:600}
+  .cfm.err p b{margin-bottom:2px}
+  .cfm.err .cfm-a{padding:0 16px}
+  /* 2026-12-11: bớt màu thẻ Tổng hợp, chạm để mở/đóng */
+  .it2[role=button]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .it2[role=button]:focus-visible{outline:2px solid #65a30d;outline-offset:1px}
+  .it2:not(.open) .fifo{display:none}
+  .xchev{transition:transform .15s}
+  .it2.open .xchev{transform:rotate(180deg)}
+  .T-web .it2 .i1 b{color:var(--ink)}
+  .it2.open{border-color:#cfd4da !important}
+  .it2.open .xchev{color:#374151}
+  .ft{color:var(--ink) !important;font-weight:500}
+  .fn{background:#eef0f2 !important;color:#4b5563 !important}
+  .it2.s2{background:#edf7e7;border-color:var(--line) !important;border-left-color:#16a34a !important}
+  .it2.s1{background:#fff1e3;border-color:var(--line) !important;border-left-color:#f07c1a !important}
+  .it2.s2 .i3 b,.it2.s1 .i3 b{color:var(--ink)}
+  .fifo .fr{background:transparent}
+  .fr.ok{background:transparent !important}
+  .it2.s2 .fr:not(.ok),.it2.s1 .fr:not(.ok){background:#fff !important}
+  @media (prefers-reduced-motion:reduce){.xchev{transition:none}}
+  /* Tổng hợp 4 mặt hàng: gọn để vừa màn */
+  .it2{padding:5px 10px 6px}
+  .it2 .i3{margin-top:2px}
+  .fifo{margin-top:4px}
+  .fr{min-height:27px}
+  .info .kv{min-height:28px;padding:4px 0}
   /* ===== Style D: đồng bộ web DorcoWMS ===== */
  .T-web .status{background:#1d2126;color:#cbd5e1}.T-web .status svg *{fill:#cbd5e1}
  .T-web header{background:#1d2126}.T-web .page-title,.T-web .brand,.T-web .icon-btn{color:#fff}.T-web .brand b{color:#c5ef6a}
@@ -553,7 +632,7 @@
 
     <!-- ===== BƯỚC 4 ===== -->
     <section class="step" aria-label="Bước 4">
-      <div class="step-head"><span class="step-no">4</span><div><div class="step-title">Chi tiết yêu cầu – tab Tổng hợp</div><div class="step-note">Mặc định mở tab “Tổng hợp” · chạm “Chi tiết” để quét</div></div></div>
+      <div class="step-head"><span class="step-no">4</span><div><div class="step-title">Chi tiết yêu cầu – tab Tổng hợp</div><div class="step-note">Chạm thẻ để xem tem gợi ý FIFO</div></div></div>
       <div class="phone"><div class="screen">
         <div class="status"><span>11:33</span><span class="ic" aria-hidden="true">
           <svg width="12" height="10" viewBox="0 0 12 10"><path d="M6 10 0 2.5a9 9 0 0 1 12 0z" fill="#374151"/></svg>
@@ -576,15 +655,35 @@
         <main>
           <div class="info"><div class="kv"><span>Phiếu YC</span><b>YCXK-2610-00003</b></div><div class="kv"><span>Kho nhập</span><b>3004 · Kho SX_NVLBTP</b></div></div>
           <ul class="list">
-            <li class="it2 s0">
-              <div class="i1"><b>#1 · 3242663</b><span class="chip">Chưa quét</span></div>
-              <div class="i2">ST300-5P BLUE EX STD 10000 OB</div>
+            <li class="it2 s0" aria-expanded="false">
+              <div class="i1"><b>3242663</b><span class="qc">ST300-5P BLUE EX STD 10000 OB</span><svg class="xchev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
               <div class="i3"><span class="kx">Kho 1000</span><span><b>0.00</b> / 300.00 PC</span></div>
+              <div class="fifo">
+                <div class="fr"><span class="fn">1</span><b class="ft">TEM-2610-000301</b><span class="fq">300.00</span><b class="fl">A001</b></div>
+              </div>
             </li>
-            <li class="it2 s0">
-              <div class="i1"><b>#2 · 3247939</b><span class="chip">Chưa quét</span></div>
-              <div class="i2">LTRA1002-PP MTC ROSSMANN 42 OB</div>
+            <li class="it2 s0" aria-expanded="false">
+              <div class="i1"><b>3247939</b><span class="qc">LTRA1002-PP MTC ROSSMANN 42 OB</span><svg class="xchev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
               <div class="i3"><span class="kx">Kho 1004</span><span><b>0.00</b> / 500.00 PC</span></div>
+              <div class="fifo">
+                <div class="fr"><span class="fn">1</span><b class="ft">TEM-2610-000302</b><span class="fq">500.00</span><b class="fl">B015</b></div>
+              </div>
+            </li>
+            <li class="it2 s0 open" aria-expanded="true">
+              <div class="i1"><b>3251180</b><span class="qc">ST300-5P RED EX STD 10000 OB</span><svg class="xchev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+              <div class="i3"><span class="kx">Kho 1000</span><span><b>0.00</b> / 400.00 PC</span></div>
+              <div class="fifo">
+                <div class="fr"><span class="fn">1</span><b class="ft">TEM-2610-000287</b><span class="fq">250.00</span><b class="fl">A003</b></div>
+                <div class="fr"><span class="fn">2</span><b class="ft">TEM-2610-000296</b><span class="fq">150.00</span><b class="fl">A007</b></div>
+              </div>
+            </li>
+            <li class="it2 s0" aria-expanded="false">
+              <div class="i1"><b>3251207</b><span class="qc">ST300-5P BLACK EX STD 10000 OB</span><svg class="xchev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+              <div class="i3"><span class="kx">Kho 1000</span><span><b>0.00</b> / 300.00 PC</span></div>
+              <div class="fifo">
+                <div class="fr"><span class="fn">1</span><b class="ft">TEM-2610-000290</b><span class="fq">200.00</span><b class="fl">A004</b></div>
+                <div class="fr"><span class="fn">2</span><b class="ft">TEM-2610-000299</b><span class="fq">100.00</span><b class="fl">A008</b></div>
+              </div>
             </li>
           </ul>
         </main>
@@ -616,11 +715,11 @@
           </div>
         </div>
         <main>
-          <div class="panel scan2"><div class="scan-field"><label for="s3">Mã tem</label><div class="scan-box focus"><input id="s3" type="text" placeholder="Quét / nhập mã tem"><button class="scan" type="button" aria-label="Quét mã tem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></button></div></div></div>
-          <div class="tb-h"><span>#</span><span>Mã tem / Mặt hàng</span><span class="r">Số lượng</span><span class="r">Vị trí</span><span></span></div>
+          <div class="panel scan2"><div class="scan-field"><div class="scan-box focus"><input id="s3" aria-label="Mã tem" type="text" placeholder="Quét / nhập mã tem"><button class="scan" type="button" aria-label="Quét mã tem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></button></div></div></div>
+          <div class="tb-h"><span>Mã tem / Mặt hàng</span><span class="r">Số lượng</span><span class="r">Vị trí</span><span></span></div>
           <ul class="tb">
-            <li class="tr new"><span class="tn">2</span><span class="tc"><b>TEM-2610-000302</b><small>3247939 – LTRA1002-PP MTC ROSSMANN 42 OB</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 2">500.00</button></span><span class="tl"><b>B015</b></span><button class="tdl" type="button" aria-label="Xóa dòng 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
-            <li class="tr"><span class="tn">1</span><span class="tc"><b>TEM-2610-000301</b><small>3242663 – ST300-5P BLUE EX STD 10000 OB</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 1">300.00</button></span><span class="tl"><b>A001</b></span><button class="tdl" type="button" aria-label="Xóa dòng 1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
+            <li class="tr new"><span class="tc"><b>TEM-2610-000302</b><small>3247939</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 2">500.00</button></span><span class="tl"><b>B015</b></span><button class="tdl" type="button" aria-label="Xóa dòng 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
+            <li class="tr"><span class="tc"><b>TEM-2610-000301</b><small>3242663</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 1">300.00</button></span><span class="tl"><b>A001</b></span><button class="tdl" type="button" aria-label="Xóa dòng 1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
           </ul>
         </main>
         <div class="foot"><button class="primary" type="button">Lưu phiếu</button></div>
@@ -651,11 +750,11 @@
           </div>
         </div>
         <main>
-          <div class="panel scan2"><div class="scan-field"><label for="a3">Mã tem</label><div class="scan-box"><input id="a3" type="text" placeholder="Quét / nhập mã tem"><button class="scan" type="button" aria-label="Quét mã tem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></button></div></div></div>
-          <div class="tb-h"><span>#</span><span>Mã tem / Mặt hàng</span><span class="r">Số lượng</span><span class="r">Vị trí</span><span></span></div>
+          <div class="panel scan2"><div class="scan-field"><div class="scan-box"><input id="a3" aria-label="Mã tem" type="text" placeholder="Quét / nhập mã tem"><button class="scan" type="button" aria-label="Quét mã tem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></button></div></div></div>
+          <div class="tb-h"><span>Mã tem / Mặt hàng</span><span class="r">Số lượng</span><span class="r">Vị trí</span><span></span></div>
           <ul class="tb">
-            <li class="tr new"><span class="tn">2</span><span class="tc"><b>TEM-2610-000302</b><small>3247939 – LTRA1002-PP MTC ROSSMANN 42 OB</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 2">500.00</button></span><span class="tl"><b>B015</b></span><button class="tdl" type="button" aria-label="Xóa dòng 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
-            <li class="tr"><span class="tn">1</span><span class="tc"><b>TEM-2610-000301</b><small>3242663 – ST300-5P BLUE EX STD 10000 OB</small></span><span class="tqc"><button class="tq editing" type="button" aria-label="Sửa số lượng dòng 1">300.00</button></span><span class="tl"><b>A001</b></span><button class="tdl" type="button" aria-label="Xóa dòng 1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
+            <li class="tr new"><span class="tc"><b>TEM-2610-000302</b><small>3247939</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 2">500.00</button></span><span class="tl"><b>B015</b></span><button class="tdl" type="button" aria-label="Xóa dòng 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
+            <li class="tr"><span class="tc"><b>TEM-2610-000301</b><small>3242663</small></span><span class="tqc"><button class="tq editing" type="button" aria-label="Sửa số lượng dòng 1">300.00</button></span><span class="tl"><b>A001</b></span><button class="tdl" type="button" aria-label="Xóa dòng 1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
           </ul>
         </main>
         <div class="foot"><button class="primary" type="button">Lưu phiếu</button></div>
@@ -666,8 +765,8 @@
             <h3 id="sh-t-5a">Số lượng</h3>
             <button class="icon-btn" type="button" aria-label="Đóng"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
           </div>
-          <div class="sh-item">TEM-2610-000301<span>3242663 – ST300-5P BLUE EX STD 10000 OB · Kho 1000 · A001</span></div>
-          <div class="ton-row"><span>Số lượng tồn</span><b>500.00 PC</b></div>
+          <div class="sh-item one">TEM-2610-000301<b>A001</b></div>
+          <div class="ton-row"><span>Tồn</span><b>500.00 PC</b></div>
           <div class="stepper">
             <button type="button" class="stp" aria-label="Giảm 1">−</button>
             <label class="sr" for="sh-q-5a">Số lượng</label>
@@ -675,9 +774,8 @@
             <button type="button" class="stp" aria-label="Tăng 1">+</button>
           </div>
           <div class="note">
-            <label for="sh-note-5a">Lý do sửa số lượng</label>
-            <textarea id="sh-note-5a" rows="2" placeholder="Nhập lý do (không bắt buộc)">Chuyền chỉ cần 250 PC, giữ lại 50 PC trong kho</textarea>
-            <small>Lý do sẽ lưu vào ghi chú của dòng hàng này trên phiếu.</small>
+            <label for="sh-note-5a">Lý do</label>
+            <textarea id="sh-note-5a" rows="2" placeholder="Không bắt buộc">Chuyền chỉ cần 250 PC</textarea>
           </div>
           <div class="pad" role="group" aria-label="Bàn phím số">
             <button type="button">1</button><button type="button">2</button><button type="button">3</button>
@@ -697,8 +795,8 @@
     <svg class="arrow" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M28 4l8 8-8 8"/></svg>
 
     <section class="step" aria-label="Bước 5b">
-      <div class="step-head"><span class="step-no" style="width:auto;padding:0 9px;border-radius:16px">5b</span><div><div class="step-title">Báo lỗi khi quét</div><div class="step-note">Quét sai: báo đỏ dưới ô quét, máy rung và kêu</div></div></div>
-      <div class="phone"><div class="screen">
+      <div class="step-head"><span class="step-no" style="width:auto;padding:0 9px;border-radius:16px">5b</span><div><div class="step-title">Báo lỗi khi quét</div><div class="step-note">Quét sai: pop-up đỏ, rung, kêu · Đóng để quét tiếp</div></div></div>
+      <div class="phone"><div class="screen" style="position:relative">
         <div class="status"><span>11:36</span><span class="ic" aria-hidden="true">
           <svg width="12" height="10" viewBox="0 0 12 10"><path d="M6 10 0 2.5a9 9 0 0 1 12 0z" fill="#374151"/></svg>
           <svg width="10" height="10" viewBox="0 0 10 10"><path d="M10 0v10H0z" fill="#374151"/></svg>
@@ -718,14 +816,20 @@
           </div>
         </div>
         <main>
-          <div class="panel scan2"><div class="scan-field"><label for="b3">Mã tem</label><div class="scan-box bad"><input id="b3" type="text" value="TEM-2610-000155"><button class="scan" type="button" aria-label="Quét mã tem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></button></div></div><div class="errbar" role="alert"><b>!</b><span>Tem nằm ở Kho 5000, không được xuất cho phiếu này</span></div></div>
-          <div class="tb-h"><span>#</span><span>Mã tem / Mặt hàng</span><span class="r">Số lượng</span><span class="r">Vị trí</span><span></span></div>
+          <div class="panel scan2"><div class="scan-field"><div class="scan-box bad"><input id="b3" aria-label="Mã tem" type="text" value="TEM-2610-000155"><button class="scan" type="button" aria-label="Quét mã tem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></button></div></div></div>
+          <div class="tb-h"><span>Mã tem / Mặt hàng</span><span class="r">Số lượng</span><span class="r">Vị trí</span><span></span></div>
           <ul class="tb">
-            <li class="tr"><span class="tn">2</span><span class="tc"><b>TEM-2610-000302</b><small>3247939 – LTRA1002-PP MTC ROSSMANN 42 OB</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 2">500.00</button></span><span class="tl"><b>B015</b></span><button class="tdl" type="button" aria-label="Xóa dòng 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
-            <li class="tr"><span class="tn">1</span><span class="tc"><b>TEM-2610-000301</b><small>3242663 – ST300-5P BLUE EX STD 10000 OB</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 1">300.00</button></span><span class="tl"><b>A001</b></span><button class="tdl" type="button" aria-label="Xóa dòng 1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
+            <li class="tr"><span class="tc"><b>TEM-2610-000302</b><small>3247939</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 2">500.00</button></span><span class="tl"><b>B015</b></span><button class="tdl" type="button" aria-label="Xóa dòng 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
+            <li class="tr"><span class="tc"><b>TEM-2610-000301</b><small>3242663</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 1">300.00</button></span><span class="tl"><b>A001</b></span><button class="tdl" type="button" aria-label="Xóa dòng 1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
           </ul>
         </main>
         <div class="foot"><button class="primary" type="button">Lưu phiếu</button></div>
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="cfm err" role="alertdialog" aria-modal="true" aria-labelledby="er-5b">
+          <div class="er-h"><b aria-hidden="true">!</b><span id="er-5b">Không hợp lệ</span></div>
+          <p><b>TEM-2610-000155</b>Tem ở Kho 5000, không xuất được</p>
+          <div class="cfm-a"><button type="button" class="cf-yes">Đóng</button></div>
+        </div>
       </div></div>
     </section>
 
@@ -733,7 +837,7 @@
 
     <!-- ===== BƯỚC 5c ===== -->
     <section class="step" aria-label="Bước 5c">
-      <div class="step-head"><span class="step-no" style="width:auto;padding:0 9px;border-radius:16px">5c</span><div><div class="step-title">Xác nhận xóa tem</div><div class="step-note">Bấm thùng rác: hiện hộp hỏi, chọn Đồng ý để xóa hoặc Hủy</div></div></div>
+      <div class="step-head"><span class="step-no" style="width:auto;padding:0 9px;border-radius:16px">5c</span><div><div class="step-title">Xác nhận xóa tem</div><div class="step-note">Bấm thùng rác: hiện hộp hỏi, chọn Xóa hoặc Hủy</div></div></div>
       <div class="phone"><div class="screen" style="position:relative">
         <div class="status"><span>11:35</span><span class="ic" aria-hidden="true">
           <svg width="12" height="10" viewBox="0 0 12 10"><path d="M6 10 0 2.5a9 9 0 0 1 12 0z" fill="#374151"/></svg>
@@ -754,19 +858,222 @@
           </div>
         </div>
         <main>
-          <div class="panel scan2"><div class="scan-field"><label for="s3-c">Mã tem</label><div class="scan-box"><input id="s3-c" type="text" placeholder="Quét / nhập mã tem"><button class="scan" type="button" aria-label="Quét mã tem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></button></div></div></div>
-          <div class="tb-h"><span>#</span><span>Mã tem / Mặt hàng</span><span class="r">Số lượng</span><span class="r">Vị trí</span><span></span></div>
+          <div class="panel scan2"><div class="scan-field"><div class="scan-box"><input id="s3-c" aria-label="Mã tem" type="text" placeholder="Quét / nhập mã tem"><button class="scan" type="button" aria-label="Quét mã tem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></button></div></div></div>
+          <div class="tb-h"><span>Mã tem / Mặt hàng</span><span class="r">Số lượng</span><span class="r">Vị trí</span><span></span></div>
           <ul class="tb">
-            <li class="tr new"><span class="tn">2</span><span class="tc"><b>TEM-2610-000302</b><small>3247939 – LTRA1002-PP MTC ROSSMANN 42 OB</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 2">500.00</button></span><span class="tl"><b>B015</b></span><button class="tdl" type="button" aria-label="Xóa dòng 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
-            <li class="tr"><span class="tn">1</span><span class="tc"><b>TEM-2610-000301</b><small>3242663 – ST300-5P BLUE EX STD 10000 OB</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 1">300.00</button></span><span class="tl"><b>A001</b></span><button class="tdl hit" type="button" aria-label="Xóa dòng 1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
+            <li class="tr new"><span class="tc"><b>TEM-2610-000302</b><small>3247939</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 2">500.00</button></span><span class="tl"><b>B015</b></span><button class="tdl" type="button" aria-label="Xóa dòng 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
+            <li class="tr"><span class="tc"><b>TEM-2610-000301</b><small>3242663</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 1">300.00</button></span><span class="tl"><b>A001</b></span><button class="tdl hit" type="button" aria-label="Xóa dòng 1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
           </ul>
         </main>
         <div class="foot"><button class="primary" type="button">Lưu phiếu</button></div>
         <div class="scrim" aria-hidden="true"></div>
         <div class="cfm" role="alertdialog" aria-modal="true" aria-labelledby="cf-luong-3">
           <h3 id="cf-luong-3">Xóa tem?</h3>
-          <p><b>TEM-2610-000301</b>3242663 – ST300-5P BLUE EX STD 10000 OB<br>Vị trí A001</p>
-          <div class="cfm-a"><button type="button" class="cf-no">Hủy</button><button type="button" class="cf-yes">Đồng ý</button></div>
+          <div class="cfm-row"><b>TEM-2610-000301</b><b class="r">A001</b></div>
+          <div class="cfm-a"><button type="button" class="cf-no">Hủy</button><button type="button" class="cf-yes">Xóa</button></div>
+        </div>
+      </div></div>
+    </section>
+
+    <svg class="arrow" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M28 4l8 8-8 8"/></svg>
+
+    <!-- ===== BƯỚC 5d ===== -->
+    <section class="step" aria-label="Bước 5d">
+      <div class="step-head"><span class="step-no" style="width:auto;padding:0 9px;border-radius:16px">5d</span><div><div class="step-title">Quét tem ngoài gợi ý</div><div class="step-note">Quét tem không theo FIFO: hỏi Vẫn xuất / Hủy</div></div></div>
+      <div class="phone"><div class="screen" style="position:relative">
+        <div class="status"><span>11:37</span><span class="ic" aria-hidden="true">
+          <svg width="12" height="10" viewBox="0 0 12 10"><path d="M6 10 0 2.5a9 9 0 0 1 12 0z" fill="#374151"/></svg>
+          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M10 0v10H0z" fill="#374151"/></svg>
+          <svg width="7" height="11" viewBox="0 0 7 11"><rect width="7" height="11" rx="1" fill="#374151"/></svg></span></div>
+        <header>
+          <div class="left">
+            <button class="icon-btn" type="button" aria-label="Quay lại"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+            <span class="page-title">Xuất kho vào sản xuất</span>
+          </div>
+          <div class="actions">
+          </div>
+        </header>
+        <div style="background:#fff;padding:0 0 4px">
+          <div class="tabs" role="tablist" aria-label="Chế độ xem yêu cầu">
+            <button class="tab " type="button" role="tab" aria-selected="false">Tổng hợp</button>
+            <button class="tab on" type="button" role="tab" aria-selected="true">Chi tiết <span class="tcnt">(2)</span></button>
+          </div>
+        </div>
+        <main>
+          <div class="panel scan2"><div class="scan-field"><div class="scan-box focus"><input id="s3-d" aria-label="Mã tem" type="text" value="TEM-2610-000312"><button class="scan" type="button" aria-label="Quét mã tem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></button></div></div></div>
+          <div class="tb-h"><span>Mã tem / Mặt hàng</span><span class="r">Số lượng</span><span class="r">Vị trí</span><span></span></div>
+          <ul class="tb">
+            <li class="tr"><span class="tc"><b>TEM-2610-000302</b><small>3247939</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 2">500.00</button></span><span class="tl"><b>B015</b></span><button class="tdl" type="button" aria-label="Xóa dòng 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
+            <li class="tr"><span class="tc"><b>TEM-2610-000301</b><small>3242663</small></span><span class="tqc"><button class="tq" type="button" aria-label="Sửa số lượng dòng 1">300.00</button></span><span class="tl"><b>A001</b></span><button class="tdl" type="button" aria-label="Xóa dòng 1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>
+          </ul>
+        </main>
+        <div class="foot"><button class="primary" type="button">Lưu phiếu</button></div>
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="cfm" role="alertdialog" aria-modal="true" aria-labelledby="cf-fifo">
+          <h3 id="cf-fifo" class="warn"><i aria-hidden="true">!</i>Không đúng FIFO, vẫn xuất?</h3>
+          <div class="cfm-row"><b>TEM-2610-000312</b><b class="r">A010</b></div>
+          <div class="cfm-sg"><span>Nên lấy</span><b>TEM-2610-000287</b><b class="r">A003</b></div>
+          <div class="cfm-a"><button type="button" class="cf-no">Hủy</button><button type="button" class="cf-go">Vẫn xuất</button></div>
+        </div>
+      </div></div>
+    </section>
+
+    <svg class="arrow" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M28 4l8 8-8 8"/></svg>
+
+    <!-- ===== BƯỚC 6 ===== -->
+    <section class="step" aria-label="Bước 6">
+      <div class="step-head"><span class="step-no">6</span><div><div class="step-title">Tổng hợp sau khi quét</div><div class="step-note">Xanh: đủ · Cam: đang quét dở · Trắng: chưa quét</div></div></div>
+      <div class="phone"><div class="screen">
+        <div class="status"><span>11:40</span><span class="ic" aria-hidden="true">
+          <svg width="12" height="10" viewBox="0 0 12 10"><path d="M6 10 0 2.5a9 9 0 0 1 12 0z" fill="#374151"/></svg>
+          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M10 0v10H0z" fill="#374151"/></svg>
+          <svg width="7" height="11" viewBox="0 0 7 11"><rect width="7" height="11" rx="1" fill="#374151"/></svg></span></div>
+        <header>
+          <div class="left">
+            <button class="icon-btn" type="button" aria-label="Quay lại"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+            <span class="page-title">Xuất kho vào sản xuất</span>
+          </div>
+          <div class="actions">
+          </div>
+        </header>
+        <div style="background:#fff;padding:0 0 4px">
+          <div class="tabs" role="tablist" aria-label="Chế độ xem yêu cầu">
+            <button class="tab on" type="button" role="tab" aria-selected="true">Tổng hợp</button>
+            <button class="tab " type="button" role="tab" aria-selected="false">Chi tiết <span class="tcnt">(5)</span></button>
+          </div>
+        </div>
+        <main>
+          <div class="info"><div class="kv"><span>Phiếu YC</span><b>YCXK-2610-00003</b></div><div class="kv"><span>Kho nhập</span><b>3004 · Kho SX_NVLBTP</b></div></div>
+          <ul class="list">
+            <li class="it2 s2" aria-expanded="false">
+              <div class="i1"><b>3242663</b><span class="qc">ST300-5P BLUE EX STD 10000 OB</span><svg class="xchev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+              <div class="i3"><span class="kx">Kho 1000</span><span><b>300.00</b> / 300.00 PC</span></div>
+              <div class="fifo">
+                <div class="fr ok"><span class="fn">1</span><b class="ft">TEM-2610-000301</b><span class="fq">300.00</span><b class="fl">A001</b></div>
+              </div>
+            </li>
+            <li class="it2 s2" aria-expanded="false">
+              <div class="i1"><b>3247939</b><span class="qc">LTRA1002-PP MTC ROSSMANN 42 OB</span><svg class="xchev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+              <div class="i3"><span class="kx">Kho 1004</span><span><b>500.00</b> / 500.00 PC</span></div>
+              <div class="fifo">
+                <div class="fr ok"><span class="fn">1</span><b class="ft">TEM-2610-000302</b><span class="fq">500.00</span><b class="fl">B015</b></div>
+              </div>
+            </li>
+            <li class="it2 s2 open" aria-expanded="true">
+              <div class="i1"><b>3251180</b><span class="qc">ST300-5P RED EX STD 10000 OB</span><svg class="xchev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+              <div class="i3"><span class="kx">Kho 1000</span><span><b>400.00</b> / 400.00 PC</span></div>
+              <div class="fifo">
+                <div class="fr ok"><span class="fn">1</span><b class="ft">TEM-2610-000287</b><span class="fq">250.00</span><b class="fl">A003</b></div>
+                <div class="fr"><span class="fn">2</span><b class="ft">TEM-2610-000296</b><span class="fq">150.00</span><b class="fl">A007</b></div>
+              </div>
+            </li>
+            <li class="it2 s1" aria-expanded="false">
+              <div class="i1"><b>3251207</b><span class="qc">ST300-5P BLACK EX STD 10000 OB</span><svg class="xchev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+              <div class="i3"><span class="kx">Kho 1000</span><span><b>200.00</b> / 300.00 PC</span></div>
+              <div class="fifo">
+                <div class="fr ok"><span class="fn">1</span><b class="ft">TEM-2610-000290</b><span class="fq">200.00</span><b class="fl">A004</b></div>
+                <div class="fr"><span class="fn">2</span><b class="ft">TEM-2610-000299</b><span class="fq">100.00</span><b class="fl">A008</b></div>
+              </div>
+            </li>
+          </ul>
+        </main>
+        <div class="foot"><button class="primary" type="button">Lưu phiếu</button></div>
+      </div></div>
+    </section>
+
+    <svg class="arrow" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M28 4l8 8-8 8"/></svg>
+
+    <!-- ===== BƯỚC 7 ===== -->
+    <section class="step" aria-label="Bước 7">
+      <div class="step-head"><span class="step-no">7</span><div><div class="step-title">Xác nhận lưu phiếu</div><div class="step-note">Bấm Lưu phiếu: chọn Đồng ý hoặc Hủy</div></div></div>
+      <div class="phone"><div class="screen" style="position:relative">
+        <div class="status"><span>11:41</span><span class="ic" aria-hidden="true">
+          <svg width="12" height="10" viewBox="0 0 12 10"><path d="M6 10 0 2.5a9 9 0 0 1 12 0z" fill="#374151"/></svg>
+          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M10 0v10H0z" fill="#374151"/></svg>
+          <svg width="7" height="11" viewBox="0 0 7 11"><rect width="7" height="11" rx="1" fill="#374151"/></svg></span></div>
+        <header>
+          <div class="left">
+            <button class="icon-btn" type="button" aria-label="Quay lại"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+            <span class="page-title">Xuất kho vào sản xuất</span>
+          </div>
+          <div class="actions">
+          </div>
+        </header>
+        <div style="background:#fff;padding:0 0 4px">
+          <div class="tabs" role="tablist" aria-label="Chế độ xem yêu cầu">
+            <button class="tab on" type="button" role="tab" aria-selected="true">Tổng hợp</button>
+            <button class="tab " type="button" role="tab" aria-selected="false">Chi tiết <span class="tcnt">(5)</span></button>
+          </div>
+        </div>
+        <main>
+          <div class="info"><div class="kv"><span>Phiếu YC</span><b>YCXK-2610-00003</b></div><div class="kv"><span>Kho nhập</span><b>3004 · Kho SX_NVLBTP</b></div></div>
+          <ul class="list">
+            <li class="it2 s2" aria-expanded="false">
+              <div class="i1"><b>3242663</b><span class="qc">ST300-5P BLUE EX STD 10000 OB</span><svg class="xchev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+              <div class="i3"><span class="kx">Kho 1000</span><span><b>300.00</b> / 300.00 PC</span></div>
+              <div class="fifo">
+                <div class="fr ok"><span class="fn">1</span><b class="ft">TEM-2610-000301</b><span class="fq">300.00</span><b class="fl">A001</b></div>
+              </div>
+            </li>
+            <li class="it2 s2" aria-expanded="false">
+              <div class="i1"><b>3247939</b><span class="qc">LTRA1002-PP MTC ROSSMANN 42 OB</span><svg class="xchev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+              <div class="i3"><span class="kx">Kho 1004</span><span><b>500.00</b> / 500.00 PC</span></div>
+              <div class="fifo">
+                <div class="fr ok"><span class="fn">1</span><b class="ft">TEM-2610-000302</b><span class="fq">500.00</span><b class="fl">B015</b></div>
+              </div>
+            </li>
+            <li class="it2 s2 open" aria-expanded="true">
+              <div class="i1"><b>3251180</b><span class="qc">ST300-5P RED EX STD 10000 OB</span><svg class="xchev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+              <div class="i3"><span class="kx">Kho 1000</span><span><b>400.00</b> / 400.00 PC</span></div>
+              <div class="fifo">
+                <div class="fr ok"><span class="fn">1</span><b class="ft">TEM-2610-000287</b><span class="fq">250.00</span><b class="fl">A003</b></div>
+                <div class="fr"><span class="fn">2</span><b class="ft">TEM-2610-000296</b><span class="fq">150.00</span><b class="fl">A007</b></div>
+              </div>
+            </li>
+            <li class="it2 s1" aria-expanded="false">
+              <div class="i1"><b>3251207</b><span class="qc">ST300-5P BLACK EX STD 10000 OB</span><svg class="xchev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+              <div class="i3"><span class="kx">Kho 1000</span><span><b>200.00</b> / 300.00 PC</span></div>
+              <div class="fifo">
+                <div class="fr ok"><span class="fn">1</span><b class="ft">TEM-2610-000290</b><span class="fq">200.00</span><b class="fl">A004</b></div>
+                <div class="fr"><span class="fn">2</span><b class="ft">TEM-2610-000299</b><span class="fq">100.00</span><b class="fl">A008</b></div>
+              </div>
+            </li>
+          </ul>
+        </main>
+        <div class="foot"><button class="primary" type="button">Lưu phiếu</button></div>
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="cfm" role="alertdialog" aria-modal="true" aria-labelledby="cf-save">
+          <h3 id="cf-save" class="q">Bạn có chắc chắn muốn lưu phiếu?</h3>
+          <div class="cfm-a"><button type="button" class="cf-no">Hủy</button><button type="button" class="cf-go">Đồng ý</button></div>
+        </div>
+      </div></div>
+    </section>
+
+    <svg class="arrow" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M28 4l8 8-8 8"/></svg>
+
+    <!-- ===== BƯỚC 7a ===== -->
+    <section class="step" aria-label="Bước 7a">
+      <div class="step-head"><span class="step-no" style="width:auto;padding:0 9px;border-radius:16px">7a</span><div><div class="step-title">Lưu phiếu thành công</div><div class="step-note">Bấm nút để quay về Công việc xuất hàng (màn 3)</div></div></div>
+      <div class="phone"><div class="screen" style="position:relative">
+        <div class="status"><span>11:41</span><span class="ic" aria-hidden="true">
+          <svg width="12" height="10" viewBox="0 0 12 10"><path d="M6 10 0 2.5a9 9 0 0 1 12 0z" fill="#374151"/></svg>
+          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M10 0v10H0z" fill="#374151"/></svg>
+          <svg width="7" height="11" viewBox="0 0 7 11"><rect width="7" height="11" rx="1" fill="#374151"/></svg></span></div>
+        <header>
+          <div class="left">
+            <button class="icon-btn" type="button" aria-label="Quay lại"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+            <span class="page-title">Xuất kho vào sản xuất</span>
+          </div>
+          <div class="actions">
+          </div>
+        </header>
+        <main></main>
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="cfm" role="alertdialog" aria-modal="true" aria-labelledby="ok-save">
+          <div class="okic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3 id="ok-save" class="c">Lưu phiếu thành công</h3>
+          <p class="c">Đã tạo phiếu xuất kho vào sản xuất<b>PXK-2610-00015</b></p>
+          <div class="cfm-a"><button type="button" class="cf-go">Quay về Công việc xuất hàng</button></div>
         </div>
       </div></div>
     </section>
@@ -776,6 +1083,16 @@
 </div>
 <script>
 (function(){var W=1622;function fit(){var z=Math.min(window.innerWidth/W,1.3);document.documentElement.style.zoom=z;}fit();window.addEventListener("resize",fit);})();
+</script>
+<script>
+/* Chạm thẻ mặt hàng để mở / đóng danh sách tem gợi ý FIFO */
+document.querySelectorAll('.it2').forEach(function(c){
+  if(!c.querySelector('.fifo'))return;
+  c.tabIndex=0;c.setAttribute('role','button');
+  function t(){c.setAttribute('aria-expanded',c.classList.toggle('open'));}
+  c.addEventListener('click',t);
+  c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});
+});
 </script>
 <script src="../../assets/js/shot-frame.js"></script>
 </body>
