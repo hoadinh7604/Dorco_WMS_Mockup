@@ -210,7 +210,7 @@ window.I18N_PAGES = {
   "Yêu cầu nhập kho trả lại từ sản xuất đồng bộ từ SAP về WMS.": ["Return from production requests are synced from SAP to WMS.", "생산 반납 요청은 SAP에서 WMS로 동기화됩니다."],
   "Trường hợp hàng trả lại theo SO, BP. Sản xuất nhập số SO khi tạo yêu cầu trên SAP để in tem và đồng bộ về WMS.": ["For goods returned against an SO, the Production department enters the SO number when creating the request in SAP for label printing and syncing to WMS.", "SO 기준 반납의 경우, 생산 부서가 SAP에서 요청 생성 시 SO 번호를 입력하여 라벨을 출력하고 WMS로 동기화합니다."],
   "PDA › Nhóm công việc › Nhập kho › Nhập trả từ sản xuất": ["PDA › Task Groups › Goods Receipt › Return from Production", "PDA › 작업 그룹 › 입고 › 생산 반납"],
-  "Giao diện PDA · Nhập trả từ sản xuất: 5 màn đánh số theo thứ tự thao tác": ["PDA screen · Return from production: 5 screens numbered in operation order", "PDA 화면 · 생산 반납: 작업 순서대로 번호를 매긴 5개 화면"],
+  "Giao diện PDA · Nhập trả từ sản xuất: 7 màn đánh số theo thứ tự thao tác": ["PDA screen · Return from production: 7 screens numbered in operation order", "PDA 화면 · 생산 반납: 작업 순서대로 번호를 매긴 7개 화면"],
   "Nhập kho hàng trả lại bằng PDA:": ["Receiving returned goods via PDA:", "PDA로 반납 물품 입고:"],
   "Người dùng chọn yêu cầu → quét mã vị trí, quét mã tem để nhập hàng vào vị trí trong kho.": ["The user selects a request → scans the location code and the label ID to receive goods into a warehouse location.", "사용자가 요청을 선택 → 위치 코드와 라벨 ID를 스캔하여 창고 내 위치에 입고합니다."],
   "Hình 1: Giao diện WMS · Danh sách phiếu nhập trả từ sản xuất": ["Figure 1: WMS screen · Return from production slip list", "그림 1: WMS 화면 · 생산 반납 전표 목록"],
