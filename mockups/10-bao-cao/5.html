@@ -183,6 +183,7 @@ tr.fftot td{background:#EEF2E6;border-top:2px solid #cfd9b8}
 .pickb{flex:1;min-width:0;border:0;background:none;text-align:left;font:inherit;color:inherit;padding:7px 10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cfx{border:0;background:none;padding:3px;cursor:pointer;color:#B42318;border-radius:5px;line-height:0}.cfx:hover{background:#FDE2E0}.cfx svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cfx.add{color:#3f6212}.cfx.add:hover{background:#e3f4b0}.cf2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cfh{height:34px;margin-bottom:8px;display:flex;align-items:center;gap:12px}.cfh b{white-space:nowrap}.cfh input{flex:1}.cfb{text-align:center}
+.whf{position:relative}.whc{color:#1f2937;font-size:11px}.whp{position:absolute;top:100%;left:0;right:0;margin-top:4px;background:#fff;border:1px solid #d1d5db;border-radius:8px;box-shadow:0 10px 24px rgba(15,23,42,.16);max-height:300px;overflow:auto;padding:4px;z-index:20}.fld .whr{display:flex;align-items:center;gap:9px;padding:8px;border-radius:6px;cursor:pointer;font-size:13px;color:#1f2937}.whr:hover{background:#f4f9e6}
 .gear{padding:3px 8px;vertical-align:top;height:24px}.gear svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.800;display:block}
 /* Khu vực mã hàng, tên hàng: một nền olive nhạt; dòng đầu của mỗi mã đậm, dòng lặp lại nhạt */
 .nxt thead th{background:#e8ecdf;border-bottom-color:#cbd5b4}.nxt thead th.gl{border-left-color:#cbd5b4}
@@ -280,10 +281,10 @@ const TODAY=iso(new Date());
 /* Dữ liệu mẫu chụp ngày 05/11/2026: dời mọi ngày theo hôm nay để số ngày lưu kho giữ nguyên như mẫu SAP */
 {const off=Math.round((Date.parse(TODAY)-Date.parse('2026-11-05'))/864e5);
  [TP,BTP,NVL,VERP,HIBE].forEach(D=>D.forEach(r=>[r[6],r[7]].forEach(L=>L.forEach(t=>{t[0]=new Date(Date.parse(t[0])+off*864e5).toISOString().slice(0,10);}))));}
-const init=()=>({type:'',date:TODAY,grp:'',wh:'',items:[],so:''});
-let F=init(),fold=false;
+const init=()=>({type:'',date:TODAY,grp:'',wh:[],items:[],so:''});
+let whOpen=false,F=init(),fold=false;
 const LIM=[30,60,90,180,270,365,Infinity],LB=['0 ~ 1 tháng','1 ~ 2 tháng','2 ~ 3 tháng','4 ~ 6 tháng','7 ~ 9 tháng','10 ~ 12 tháng','Trên 12 tháng'];
-/* Loại hàng và thiết lập loại hàng được tính vào báo cáo (lưu lại cho lần mở sau) */
+/* Loại hàng và thiết lập loại hàng áp dụng cho báo cáo (lưu lại cho lần mở sau) */
 const TYPES=[{k:'TP',code:'FERT',name:'Thành phẩm',D:TP},{k:'BTP',code:'HALB',name:'Bán thành phẩm',D:BTP},{k:'NVL',code:'ROH',name:'Nguyên vật liệu',D:NVL},{k:'VERP',code:'VERP',name:'Bao bì',D:VERP},{k:'HIBE',code:'HIBE',name:'Vật tư phụ',D:HIBE},
 /* các loại dưới đây chưa có dữ liệu mẫu */
 {k:'HAWA',code:'HAWA',name:'Hàng hóa thương mại',D:[]},{k:'ERSA',code:'ERSA',name:'Phụ tùng thay thế',D:[]},{k:'FHMI',code:'FHMI',name:'Dụng cụ, khuôn sản xuất',D:[]},{k:'LEIH',code:'LEIH',name:'Bao bì luân chuyển',D:[]},{k:'ABF',code:'ABF',name:'Phế liệu',D:[]},{k:'KMAT',code:'KMAT',name:'Hàng cấu hình theo đơn',D:[]},{k:'IBAU',code:'IBAU',name:'Cụm thiết bị bảo trì',D:[]},{k:'INTR',code:'INTR',name:'Hàng đang vận chuyển',D:[]},{k:'MODE',code:'MODE',name:'Hàng theo mùa',D:[]},{k:'NLAG',code:'NLAG',name:'Vật tư không quản lý tồn',D:[]},{k:'UNBW',code:'UNBW',name:'Vật tư không định giá',D:[]},
@@ -310,7 +311,7 @@ function build(){
  const err=!F.date?'Chọn Ngày xem báo cáo':F.date>TODAY?'Ngày xem báo cáo không được sau hôm nay':'';
  const D=DATA(),name={};D.forEach(r=>{if(r[1])name[r[0]]=r[1];});
  const so=F.so.trim().toLowerCase();
- const L=err?[]:D.map(calc).filter(r=>r.q&&(!F.grp||GRP[r.item]===F.grp)&&(!F.wh||r.wh===F.wh)&&(!F.items.length||F.items.includes(r.item))&&r.so.toLowerCase().includes(so));
+ const L=err?[]:D.map(calc).filter(r=>r.q&&(!F.grp||GRP[r.item]===F.grp)&&(!F.wh.length||F.wh.includes(r.wh))&&(!F.items.length||F.items.includes(r.item))&&r.so.toLowerCase().includes(so));
  const G=[];L.forEach(r=>{let g=G.find(x=>x.item===r.item);if(!g)G.push(g={item:r.item,name:name[r.item],uom:r.uom,rows:[]});g.rows.push(r);});
  let no=0;G.forEach(g=>g.rows.forEach(r=>{r.n=++no;}));
  const T=add(L);
@@ -324,6 +325,8 @@ function view(){
  const inp=(k,l,ph,t)=>`<div class="fld"><label>${l}</label><input ${t?`type="${t}"`:''} data-act="ff" data-k="${k}" value="${esc(F[k])}" placeholder="${ph||''}"></div>`;
  const sel=(k,l,o)=>`<div class="fld"><label>${l}</label><select data-act="ff" data-k="${k}">${o.map(([v,t])=>`<option value="${v}" ${F[k]===v?'selected':''}>${t}</option>`).join('')}</select></div>`;
  const whs=[...new Set(DATA().map(r=>r[3]))].sort(),n=F.items.length;
+ const nw=F.wh.length,whr=(k,t,on)=>`<label class="whr"><input type="checkbox" data-act="whTick" data-key="${k}" ${on?'checked':''}>${t}</label>`;
+ const whf=`<div class="fld whf"><label>Kho</label><div class="pick"><button type="button" class="pickb" data-act="whOpen" aria-expanded="${whOpen}" title="${F.wh.join(', ')}">${nw?(nw===1?F.wh[0]:nw+' kho'):'Tất cả'}</button>${nw?'<button type="button" class="x" data-act="whClear" title="Bỏ chọn">✕</button>':'<span class="whc">▾</span>'}</div>${whOpen?`<div class="whp">${whr('','Tất cả',!nw)}${whs.map(w=>whr(w,w,F.wh.includes(w))).join('')}</div>`:''}</div>`;
  const pick=`<div class="fld"><label>Mặt hàng</label><div class="pick"><button type="button" class="pickb" data-act="pkOpen" title="${esc(F.items.join(', '))}">${n?(n===1?esc(F.items[0]):n+' mặt hàng'):'Tất cả'}</button>${n?'<button type="button" class="x" data-act="pkClear" title="Bỏ chọn">✕</button>':'<span class="muted">🔍</span>'}</div></div>`;
  let body='';
  R.G.forEach((g,gi)=>{
@@ -333,8 +336,8 @@ function view(){
  <tr><th class="gl">Ngày nhập<br>gần nhất</th><th>Ngày xuất<br>gần nhất</th><th class="num">Số ngày<br>lưu kho</th>${H.map((h,i)=>`<th class="num hh h${i}${i?'':' gl'}">${h.replace(' tháng','<br>tháng')}</th>`).join('')}</tr></thead><tbody>${body}</tbody><tfoot><tr class="fftot"><td colspan="2"><b>Tổng cộng</b></td><td></td><td></td><td></td><td></td><td></td><td></td>${Q(R.T.q,1)}<td class="gl"></td><td></td><td></td>${A(R.T.age,1)}</tr></tfoot></table></div>`
  :`<div class="empty"><i>🔎</i><b>Không có dữ liệu phù hợp</b><span>Thử đổi ngày xem báo cáo hoặc bỏ bớt bộ lọc.</span></div>`;
  return `<div class="page-title">${TITLE}</div>
- <div class="card"><div class="card-hd"><span>Bộ lọc</span><span><button class="btn sm" data-act="clear">⟲ Xóa</button> <button class="btn pri sm" data-act="rerender">🔍 Tìm kiếm</button> <button class="btn sm gear" data-act="cfOpen" title="Thiết lập loại hàng tính vào báo cáo" aria-label="Thiết lập loại hàng tính vào báo cáo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.200 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.700l-.4.300a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.700.7l-.2.4a2 2 0 0 0 .7 2.700l.2.1a2 2 0 0 1 1 1.700v.5a2 2 0 0 1-1 1.800l-.2.1a2 2 0 0 0-.7 2.700l.2.4a2 2 0 0 0 2.700.7l.2-.1a2 2 0 0 1 2 0l.4.300a2 2 0 0 1 1 1.700v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.700l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.700-.7l.2-.4a2 2 0 0 0-.7-2.700l-.2-.1a2 2 0 0 1-1-1.800v-.5a2 2 0 0 1 1-1.700l.2-.1a2 2 0 0 0 .7-2.700l-.2-.4a2 2 0 0 0-2.700-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.700V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button> <button class="btn sm" data-act="fold" aria-expanded="${!fold}" title="${fold?'Mở bộ lọc':'Thu gọn bộ lọc'}">${fold?'▼':'▲'}</button></span></div><div class="card-bd${fold?' hide':''}"><div class="row">
- ${inp('date','Ngày xem báo cáo','','date')}${sel('wh','Kho',[['','Tất cả'],...whs.map(w=>[w,w])])}${sel('type','Loại hàng',[['','Tất cả'],...useTypes().map(t=>[t.k,t.name])])}${sel('grp','Nhóm hàng',[['','Tất cả'],...[...new Set(DATA().map(r=>GRP[r[0]]))].map(x=>[x,x])])}${pick}${inp('so',soHead(),'Nhập số SO')}</div>
+ <div class="card"><div class="card-hd"><span>Bộ lọc</span><span><button class="btn sm" data-act="clear">⟲ Xóa</button> <button class="btn pri sm" data-act="rerender">🔍 Tìm kiếm</button> <button class="btn sm gear" data-act="cfOpen" title="Thiết lập loại hàng áp dụng cho báo cáo" aria-label="Thiết lập loại hàng áp dụng cho báo cáo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.200 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.700l-.4.300a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.700.7l-.2.4a2 2 0 0 0 .7 2.700l.2.1a2 2 0 0 1 1 1.700v.5a2 2 0 0 1-1 1.800l-.2.1a2 2 0 0 0-.7 2.700l.2.4a2 2 0 0 0 2.700.7l.2-.1a2 2 0 0 1 2 0l.4.300a2 2 0 0 1 1 1.700v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.700l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.700-.7l.2-.4a2 2 0 0 0-.7-2.700l-.2-.1a2 2 0 0 1-1-1.800v-.5a2 2 0 0 1 1-1.700l.2-.1a2 2 0 0 0 .7-2.700l-.2-.4a2 2 0 0 0-2.700-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.700V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button> <button class="btn sm" data-act="fold" aria-expanded="${!fold}" title="${fold?'Mở bộ lọc':'Thu gọn bộ lọc'}">${fold?'▼':'▲'}</button></span></div><div class="card-bd${fold?' hide':''}"><div class="row">
+ ${inp('date','Ngày xem báo cáo','','date')}${whf}${sel('type','Loại hàng',[['','Tất cả'],...useTypes().map(t=>[t.k,t.name])])}${sel('grp','Nhóm hàng',[['','Tất cả'],...[...new Set(DATA().map(r=>GRP[r[0]]))].map(x=>[x,x])])}${pick}${inp('so',soHead(),'Nhập số SO')}</div>
  ${R.err?`<div class="note warn">${R.err}</div>`:''}</div></div>
  <div class="card"><div class="card-hd"><span>Kết quả <span class="chip gray" style="margin-left:6px">${R.G.length} mã hàng · ${R.L.length} dòng</span></span><span><button class="btn sm" data-act="exp">⬇ Xuất dữ liệu</button></span></div><div class="card-bd">
  ${table}</div></div>`;
@@ -376,8 +379,8 @@ function cfBody(){
 function cfOpen(){
  CF=new Set(CFG);CFQ='';
  const tb=(id)=>`<div class="tbwrap" style="height:340px"><table class="tb" style="min-width:0"><thead><tr><th style="width:120px">Mã loại hàng</th><th>Tên loại hàng</th><th style="width:44px"></th></tr></thead><tbody id="${id}"></tbody></table></div>`;
- $('#modals').innerHTML=`<div class="ov" id="cfov"><div class="md" style="width:min(920px,100%)" role="dialog" aria-modal="true" aria-label="Thiết lập loại hàng"><div class="md-hd"><b>Thiết lập loại hàng tính vào báo cáo</b><button class="x" data-act="cfClose" title="Đóng">✕</button></div>
- <div class="md-bd cf2"><div><div class="cfh"><b>Danh mục loại hàng</b><input id="cfq" placeholder="Tìm mã hoặc tên loại hàng"></div>${tb('cfoff')}</div><div><div class="cfh"><b>Đang tính vào báo cáo <span id="cfn"></span></b></div>${tb('cfon')}</div></div>
+ $('#modals').innerHTML=`<div class="ov" id="cfov"><div class="md" style="width:min(920px,100%)" role="dialog" aria-modal="true" aria-label="Thiết lập loại hàng"><div class="md-hd"><b>Thiết lập loại hàng áp dụng cho báo cáo</b><button class="x" data-act="cfClose" title="Đóng">✕</button></div>
+ <div class="md-bd cf2"><div><div class="cfh"><b>Danh mục loại hàng</b><input id="cfq" placeholder="Tìm mã hoặc tên loại hàng"></div>${tb('cfoff')}</div><div><div class="cfh"><b>Đang áp dụng <span id="cfn"></span></b></div>${tb('cfon')}</div></div>
  <div class="md-ft"><span class="l" id="cferr" style="color:#B42318"></span><button class="btn" data-act="cfClose">Hủy</button><button class="btn pri" id="cfok" data-act="cfSave">Lưu</button></div></div></div>`;
  cfBody();
  $('#cfq').oninput=e=>{CFQ=e.target.value;cfBody();};
@@ -390,7 +393,7 @@ function cfSave(){
  CFG=TYPES.map(t=>t.k).filter(k=>CF.has(k));
  let ok=true;try{localStorage.setItem(CKEY,JSON.stringify(CFG));}catch(e){ok=false;}
  if(F.type&&!CFG.includes(F.type))F.type='';
- F.grp='';F.wh='';const c=catOf().map(x=>x.code);F.items=F.items.filter(x=>c.includes(x));
+ F.grp='';F.wh=[];const c=catOf().map(x=>x.code);F.items=F.items.filter(x=>c.includes(x));
  cfClose();render();toast(ok?'Đã lưu thiết lập loại hàng':'Trình duyệt chặn lưu, thiết lập chỉ dùng cho lần mở này');
 }
 
@@ -428,6 +431,8 @@ function xlsxBlob(rows,widths,sheetName){
 function downloadBlob(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 
 const ACT={
+ whOpen:()=>{whOpen=!whOpen;render();},
+ whClear:()=>{F.wh=[];render();},
  pkOpen,pkClose,cfOpen,cfClose,cfSave,
  cfAdd:t=>{CF.add(t.dataset.key);cfBody();},
  cfDel:t=>{CF.delete(t.dataset.key);cfBody();},
@@ -448,11 +453,12 @@ const ACT={
   toast('Đã xuất '+R.L.length+' dòng ra Excel');
  }
 };
-const CHG={ff:t=>{F[t.dataset.k]=t.value;if(t.dataset.k==='type'){F.grp='';F.wh='';F.so='';}if(t.dataset.k==='type'||t.dataset.k==='grp'){const ok=catOf().map(c=>c.code);F.items=F.items.filter(c=>ok.includes(c));}render();}};
+const CHG={whTick:t=>{const k=t.dataset.key;F.wh=!k?[]:F.wh.includes(k)?F.wh.filter(x=>x!==k):[...F.wh,k].sort();render();const n=document.querySelector(`.whp [data-key="${k}"]`);if(n)n.focus();},ff:t=>{F[t.dataset.k]=t.value;if(t.dataset.k==='type'){F.grp='';F.wh=[];F.so='';}if(t.dataset.k==='type'||t.dataset.k==='grp'){const ok=catOf().map(c=>c.code);F.items=F.items.filter(c=>ok.includes(c));}render();}};
 function render(){const c=$('#content'),w=$('.nxt'),st=c.scrollTop,a=w?w.scrollTop:0,b=w?w.scrollLeft:0;renderNav();c.innerHTML=view();c.scrollTop=st;const n=$('.nxt');if(n){n.scrollTop=a;n.scrollLeft=b;}}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;const f=ACT[t.dataset.act];if(f)f(t,e);});
 document.addEventListener('change',e=>{const t=e.target.closest('[data-act]');if(!t)return;const f=CHG[t.dataset.act];if(f)f(t,e);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(PK)pkClose();if(CF)cfClose();}if(e.key==='Enter'&&e.target.matches('input[data-act="ff"]'))e.target.blur();});
+document.addEventListener('mousedown',e=>{if(whOpen&&!e.target.closest('.whf')){whOpen=false;const p=$('.whp');if(p)p.remove();const b=$('.whf .pickb');if(b)b.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(whOpen){whOpen=false;render();}if(PK)pkClose();if(CF)cfClose();}if(e.key==='Enter'&&e.target.matches('input[data-act="ff"]'))e.target.blur();});
 render();
 
 </script>
