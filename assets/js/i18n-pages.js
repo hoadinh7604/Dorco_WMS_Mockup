@@ -215,6 +215,7 @@ window.I18N_PAGES = {
   "Người dùng chọn yêu cầu → quét mã vị trí, quét mã tem để nhập hàng vào vị trí trong kho.": ["The user selects a request → scans the location code and the label ID to receive goods into a warehouse location.", "사용자가 요청을 선택 → 위치 코드와 라벨 ID를 스캔하여 창고 내 위치에 입고합니다."],
   "Hình 1: Giao diện WMS · Danh sách phiếu nhập trả từ sản xuất": ["Figure 1: WMS screen · Return from production slip list", "그림 1: WMS 화면 · 생산 반납 전표 목록"],
   "Hình 2: Giao diện WMS · Phiếu nhập trả từ sản xuất": ["Figure 2: WMS screen · Return from production slip", "그림 2: WMS 화면 · 생산 반납 전표"],
+  "Hình 3: Giao diện WMS · Tạo thủ công phiếu nhập trả từ sản xuất (bấm Tạo Phiếu nhập kho ở danh sách; bấm ô Mã vạch/QR để chọn tem)": ["Figure 3: WMS screen · Manually create return from production slip (click Create Goods Receipt Slip on the list; click the Barcode/QR cell to select labels)", "그림 3: WMS 화면 · 생산 반납 전표 수동 생성 (목록에서 입고 전표 생성 클릭, 바코드/QR 칸을 클릭하여 라벨 선택)"],
   "Sau khi nhập kho bằng PDA (lưu thành công), hệ thống tự động sinh phiếu nhập kho hàng trả lại từ sản xuất.": ["After goods are received via PDA (saved successfully), the system automatically generates a return from production receipt slip.", "PDA로 입고(저장 완료)하면 시스템이 생산 반납 입고 전표를 자동 생성합니다."],
   "Danh sách yêu cầu xuất vào sản xuất": ["Issue to production request list", "생산 출고 요청 목록"],
   "Chi tiết yêu cầu xuất vào sản xuất": ["Issue to production request details", "생산 출고 요청 상세"],
