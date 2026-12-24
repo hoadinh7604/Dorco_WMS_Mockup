@@ -139,6 +139,7 @@
     "Kiểm tra tồn kho - Phiếu chi tiết": ["Stock check – Slip details", "재고 조회 – 전표 상세"],
     "Kiểm tra tồn kho theo vị trí": ["Stock check by location", "위치별 재고 조회"],
     "Báo cáo nhập xuất tồn FIFO": ["FIFO inventory movement report", "FIFO 재고 수불 보고서"],
+    "Kiểm tra ngày lưu kho": ["Storage Days Check", "보관일수 점검"],
     "Phát hành tem NVL": ["Issue material labels", "원자재 라벨 발행"],
     "Phát hành tem thành phẩm / bán thành phẩm": ["Issue finished / semi-finished goods labels", "완제품 / 반제품 라벨 발행"],
 

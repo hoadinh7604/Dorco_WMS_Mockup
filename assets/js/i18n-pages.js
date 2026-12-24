@@ -1222,6 +1222,8 @@ window.I18N_PAGES = {
   "Giao diện WMS · Kiểm tra tồn kho theo vị trí (kéo ngang bảng để xem hết cột)": ["WMS screen · Stock Inquiry by Location (scroll the table horizontally to see all columns)", "WMS 화면 · 위치별 재고 조회(표를 가로로 스크롤하여 모든 열 확인)"],
   "Báo cáo › Báo cáo nhập xuất tồn FIFO": ["Reports › FIFO Stock Receipt/Issue/Balance Report", "보고서 › FIFO 입출고 재고 보고서"],
   "Giao diện WMS · Báo cáo nhập xuất tồn FIFO (bấm thử được: lọc, bấm ▸ để xem giao dịch của từng tem, Xuất dữ liệu ra Excel)": ["WMS screen · FIFO Stock Receipt/Issue/Balance Report (interactive: filter, click ▸ to view each label's transactions, Export Data to Excel)", "WMS 화면 · FIFO 입출고 재고 보고서(직접 조작 가능: 필터, ▸를 눌러 라벨별 거래 확인, Excel로 데이터 내보내기)"],
+  "Báo cáo › Kiểm tra ngày lưu kho": ["Reports › Storage Days Check", "보고서 › 보관일수 점검"],
+  "Giao diện WMS · Kiểm tra ngày lưu kho (bấm thử được: lọc, đổi Loại hàng, chọn Mặt hàng, Xuất dữ liệu ra Excel)": ["WMS screen · Storage Days Check (interactive: filter, switch Item Type, pick Items, Export Data to Excel)", "WMS 화면 · 보관일수 점검(직접 조작 가능: 필터, 품목 유형 변경, 품목 선택, Excel로 데이터 내보내기)"],
   "10. Báo cáo – Dorco WMS TSD": ["10. Reports – Dorco WMS TSD", "10. 보고서 – Dorco WMS TSD"],
   "11. Phát hành tem nhãn": ["11. Label Issuance", "11. 라벨 발행"],
   "In tem QR cho nguyên vật liệu, thành phẩm và vị trí. Tem QR là chìa khóa của toàn bộ thao tác kho: mỗi tem định danh một pallet.": ["Print QR labels for raw materials, finished goods and locations. The QR label is the key to all warehouse operations: each label identifies one pallet.", "원자재, 완제품 및 위치용 QR 라벨을 인쇄합니다. QR 라벨은 모든 창고 작업의 핵심이며, 라벨 1장이 팔레트 1개를 식별합니다."],
