@@ -53,7 +53,8 @@ window.TSD_MENU = [
         { no: "2.5.2", title: "Phiếu nhập mua nhập khẩu", id: "p-pn-nk" },
         { no: "2.6", title: "Yêu cầu xuất trả nhà cung cấp", id: "p-yctl" },
         { no: "2.7", title: "Xuất trả nhà cung cấp trên PDA", id: "p-pda-xtl" },
-        { no: "2.8", title: "Phiếu xuất trả nhà cung cấp", id: "p-xtl" }
+        { no: "2.8", title: "Phiếu xuất trả nhà cung cấp", id: "p-xtl" },
+        { no: "2.9", title: "Danh sách PO từ SAP", id: "p-po-sap" }
       ]},
 
     // ===== Mục 3 – sơ đồ quy trình 2 – (người phụ trách: chưa chia) =====

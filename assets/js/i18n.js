@@ -99,6 +99,7 @@
     "Yêu cầu xuất trả nhà cung cấp": ["Return-to-supplier request", "공급업체 반품 요청"],
     "Xuất trả nhà cung cấp trên PDA": ["Return to supplier on PDA", "PDA 공급업체 반품 출고"],
     "Phiếu xuất trả nhà cung cấp": ["Return-to-supplier slip", "공급업체 반품 출고 전표"],
+    "Danh sách PO từ SAP": ["PO list from SAP", "SAP PO 목록"],
     "Yêu cầu xuất kho vào sản xuất": ["Issue-to-production request", "생산 출고 요청"],
     "Xuất kho vào sản xuất trên PDA": ["Issue to production on PDA", "PDA 생산 출고"],
     "Phiếu xuất kho vào sản xuất": ["Issue-to-production slip", "생산 출고 전표"],
