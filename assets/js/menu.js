@@ -143,7 +143,8 @@ window.TSD_MENU = [
         { no: "10.2", title: "Kiểm tra tồn kho - Phiếu chi tiết", id: "bc-phieu" },
         { no: "10.3", title: "Kiểm tra tồn kho theo vị trí", id: "bc-vi-tri" },
         { no: "10.4", title: "Báo cáo nhập xuất tồn FIFO", id: "bc-fifo" },
-        { no: "10.5", title: "Kiểm tra ngày lưu kho", id: "bc-ton-so" }
+        { no: "10.5", title: "Kiểm tra ngày lưu kho", id: "bc-ton-so" },
+        { no: "10.6", title: "Tra cứu tồn kho trên PDA", id: "bc-tra-cuu-pda" }
       ]},
 
     // ===== Mục 11 – (người phụ trách: chưa chia) =====
